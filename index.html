@@ -165,7 +165,7 @@
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-200/60 text-rose-800 text-xs sm:text-sm font-medium tracking-wide uppercase">
                 <i data-lucide="heart" class="w-3.5 h-3.5 fill-rose-600 text-rose-600"></i>
                 <!-- EDITE AQUI: Etiqueta superior -->
-                <span>Nosso cantinho</span>
+                <span>Nosso Universo Particular</span>
             </div>
 
             <!-- EDITE AQUI: Nomes do casal -->
@@ -175,7 +175,7 @@
 
             <!-- EDITE AQUI: Carta / Mensagem principal de abertura -->
             <p class="font-serif text-xl sm:text-2xl text-rose-950/85 max-w-2xl mx-auto leading-relaxed italic">
-                "Desde que você entrou na minha vida tem feito meus dias serem coloridos! Este site ficará no ar contando cada segundo que passamos juntos, porque o meu amor por você não tem fim."
+                "Desde que você entrou na minha vida, cada dia ganhou uma cor diferente. Este site ficará no ar contando cada segundo que passamos juntos, porque o meu amor por você não tem fim."
             </p>
         </header>
 
@@ -190,7 +190,7 @@
                 <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-pink-300/20 rounded-full blur-2xl"></div>
 
                 <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-rose-900 mb-2">
-                    Estou esperando você aceitar ser minha há...
+                    Estamos escrevendo nossa história há...
                 </h2>
                 <!-- EDITE AQUI: Texto descritivo da data de início -->
                 <p id="start-date-label" class="text-sm sm:text-base text-rose-600 font-medium mb-8">
@@ -232,7 +232,7 @@
                 </div>
 
                 <p class="mt-6 text-xs sm:text-sm text-rose-800/70 italic">
-                    ...e cada segundo longe de você parece uma eternidade!
+                    ...e cada segundo ao seu lado vale por uma eternidade.
                 </p>
             </div>
         </section>
@@ -308,10 +308,11 @@
                     <ul id="playlist-container" class="space-y-2 max-h-48 overflow-y-auto pr-1">
                         <!-- As músicas serão inseridas aqui automaticamente pelo JavaScript -->
                     </ul>
+                    <p id="player-status-msg" class="hidden text-xs text-rose-600 bg-rose-100/80 rounded-xl p-2.5 mt-3 text-center"></p>
                 </div>
 
-                <!-- Container oculto onde a API do YouTube carrega o player de áudio/vídeo -->
-                <div class="sr-only" aria-hidden="true">
+                <!-- Container do player do YouTube (mantido com dimensões reais fora da tela para o YouTube liberar o áudio) -->
+                <div style="position: fixed; left: -9999px; top: -9999px; width: 250px; height: 250px; opacity: 0.01; pointer-events: none;" aria-hidden="true">
                     <div id="youtube-player"></div>
                 </div>
             </div>
@@ -451,10 +452,10 @@
            em que você criou este site!
            Formato: "AAAA-MM-DDTHH:MM:SS" (Ano-Mês-DiaTHora:Minuto:Segundo)
            =================================================================== */
-        const DATA_INICIO_RELACIONAMENTO = "2026-12-03T00:00:00";
+        const DATA_INICIO_RELACIONAMENTO = "2024-06-12T00:00:00";
 
         // Texto que aparece logo abaixo do título do contador (EDITE AQUI):
-        const TEXTO_DATA_INICIO = "Esperando você me querer para começar a contar...";
+        const TEXTO_DATA_INICIO = "Desde 12 de Junho de 2024";
 
 
         /* ===================================================================
@@ -470,24 +471,22 @@
             {
                 titulo: "Equalize",
                 artista: "Pitty",
-                dedicatoria: "E o tempo é só meu, e ninguém registra a cena...",
-                // COLE AQUI O LINK DO YOUTUBE DA SUA MÚSICA:
+                dedicatoria: "Cada detalhe seu me fascina",
                 youtubeUrl: "https://www.youtube.com/watch?v=wKRpQ4uZFhY&list=RDwKRpQ4uZFhY&start_radio=1",
-                // Opcional: deixe vazio "" para usar a capa do YouTube, ou coloque "fotos/capa1.jpg"
                 capaPersonalizada: ""
             },
             {
-                titulo: "Perfect",
-                artista: "Ed Sheeran",
-                dedicatoria: "Você é perfeita para mim",
-                youtubeUrl: "https://www.youtube.com/watch?v=2Vv-BfVoq4g",
+                titulo: "Do I Wanna Know?",
+                artista: "Arctic Monkeys",
+                dedicatoria: "Você não sai dos meus pensamentos",
+                youtubeUrl: "https://www.youtube.com/watch?v=bpOSxM0rNPM&list=RDbpOSxM0rNPM&start_radio=1",
                 capaPersonalizada: ""
             },
             {
-                titulo: "All of Me",
-                artista: "John Legend",
-                dedicatoria: "Tudo em mim ama tudo em você",
-                youtubeUrl: "https://www.youtube.com/watch?v=450p7goxZqg",
+                titulo: "Earned It",
+                artista: "The Weeknd",
+                dedicatoria: "Você merece o mundo inteiro",
+                youtubeUrl: "https://www.youtube.com/watch?v=waU75jdUnYw&list=RDwaU75jdUnYw&start_radio=1",
                 capaPersonalizada: ""
             }
         ];
@@ -568,12 +567,23 @@
         const durationEl = document.getElementById('duration');
         const playlistContainer = document.getElementById('playlist-container');
         const equalizerBadge = document.getElementById('equalizer-badge');
+        const playerStatusMsg = document.getElementById('player-status-msg');
 
         let ytPlayer = null;
         let playerPronto = false;
         let musicaAtualIndex = 0;
         let estaTocando = false;
         let iniciarAoCarregar = false;
+
+        function mostrarAvisoPlayer(texto) {
+            if (!texto) {
+                playerStatusMsg.classList.add('hidden');
+                playerStatusMsg.textContent = '';
+            } else {
+                playerStatusMsg.textContent = texto;
+                playerStatusMsg.classList.remove('hidden');
+            }
+        }
 
         // Extrai o ID de 11 caracteres de qualquer formato de link do YouTube
         function extrairYoutubeId(url) {
@@ -593,14 +603,15 @@
         window.onYouTubeIframeAPIReady = function() {
             const primeiroVideoId = extrairYoutubeId(PLAYLIST[0].youtubeUrl);
             ytPlayer = new YT.Player('youtube-player', {
-                height: '200',
-                width: '200',
+                height: '250',
+                width: '250',
                 videoId: primeiroVideoId,
                 playerVars: {
                     'playsinline': 1,
                     'controls': 0,
                     'disablekb': 1,
-                    'rel': 0
+                    'rel': 0,
+                    'origin': window.location.origin
                 },
                 events: {
                     'onReady': onPlayerReady,
@@ -621,6 +632,7 @@
         function onPlayerStateChange(event) {
             if (event.data === YT.PlayerState.PLAYING) {
                 estaTocando = true;
+                playerStatusMsg.classList.add('hidden');
                 atualizarVisualBotaoPlay(true);
                 renderizarPlaylist();
             } else if (event.data === YT.PlayerState.PAUSED) {
@@ -635,11 +647,18 @@
         }
 
         function onPlayerError(event) {
-            console.warn("Aviso no vídeo do YouTube (código " + event.data + "). Pulando para o próximo...");
-            // Se algum vídeo bloquear incorporação externa, pula automaticamente para o próximo
-            if (PLAYLIST.length > 1) {
-                musicaAtualIndex = (musicaAtualIndex + 1) % PLAYLIST.length;
-                carregarMusica(musicaAtualIndex, true);
+            estaTocando = false;
+            atualizarVisualBotaoPlay(false);
+            renderizarPlaylist();
+
+            // Exibe um aviso amigável sem entrar em loop infinito
+            playerStatusMsg.classList.remove('hidden');
+            if (window.location.protocol === 'file:') {
+                playerStatusMsg.textContent = "Dica: O YouTube bloqueia áudio quando o arquivo é aberto direto do computador. Ao subir no GitHub Pages (https://), as músicas tocarão normalmente!";
+            } else if (event.data === 101 || event.data === 150) {
+                playerStatusMsg.textContent = "O YouTube bloqueou a incorporação deste clipe oficial. Selecione outra música da lista ou use um link de versão 'Áudio/Lyrics'.";
+            } else {
+                playerStatusMsg.textContent = "Não foi possível carregar este vídeo agora. Clique em Play para tentar novamente ou escolha outra faixa.";
             }
         }
 
@@ -661,6 +680,7 @@
             const musica = PLAYLIST[index];
             const videoId = extrairYoutubeId(musica.youtubeUrl);
 
+            playerStatusMsg.classList.add('hidden');
             document.getElementById('track-title').textContent = musica.titulo;
             document.getElementById('track-artist').textContent = musica.artista;
             document.getElementById('track-dedication').textContent = musica.dedicatoria;
