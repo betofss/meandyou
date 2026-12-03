@@ -6,7 +6,7 @@
     <!-- =====================================================================
          1. TÍTULO DO SITE (Aparece na aba do navegador)
          ===================================================================== -->
-    <title>Beto & Adrya ❤️</title>
+    <title>Nossa História ❤️ | Para Sempre Nós</title>
 
     <!-- Carregando Tailwind CSS para estilização moderna e responsiva -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -129,7 +129,7 @@
 
     <!-- =====================================================================
          TELA DE BOAS-VINDAS (OVERLAY INICIAL)
-         Necessário para permitir que o navegador toque a música automaticamente
+         Necessário para permitir que o navegador libere o som do YouTube
          quando a pessoa clicar em "Abrir Nossa História".
          ===================================================================== -->
     <div id="welcome-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-rose-100 via-pink-50 to-rose-200 p-6 text-center transition-opacity duration-700">
@@ -138,17 +138,17 @@
                 <i data-lucide="heart" class="w-8 h-8 fill-current animate-pulse"></i>
             </div>
             <!-- EDITE AQUI: Título da tela inicial -->
-            <h1 class="font-script text-5xl sm:text-6xl text-rose-700 mb-3">Para o meu amor!</h1>
+            <h1 class="font-script text-5xl sm:text-6xl text-rose-700 mb-3">Para Você, Meu Amor</h1>
             <!-- EDITE AQUI: Subtítulo da tela inicial -->
             <p class="font-serif text-lg sm:text-xl text-rose-900/80 italic mb-8">
-                "Criei um pedacinho nosso para você acessar quando quiser e onde estiver..."
+                "Preparei um pedacinho da nossa história para você nunca esquecer o quanto eu te amo."
             </p>
             <button id="start-btn" class="w-full py-4 px-6 bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-medium rounded-2xl shadow-lg shadow-rose-500/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 text-lg cursor-pointer">
-                <span>Ver nossa história juntos!</span>
+                <span>Abrir Nossa História</span>
                 <i data-lucide="sparkles" class="w-5 h-5"></i>
             </button>
             <p class="text-xs text-rose-500/80 mt-4 flex items-center justify-center gap-1">
-                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Aumente o som do seu dispositivo.
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Aumente o som do dispositivo
             </p>
         </div>
     </div>
@@ -165,7 +165,7 @@
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-200/60 text-rose-800 text-xs sm:text-sm font-medium tracking-wide uppercase">
                 <i data-lucide="heart" class="w-3.5 h-3.5 fill-rose-600 text-rose-600"></i>
                 <!-- EDITE AQUI: Etiqueta superior -->
-                <span>Nosso Mundinho</span>
+                <span>Nosso Universo Particular</span>
             </div>
 
             <!-- EDITE AQUI: Nomes do casal -->
@@ -175,7 +175,7 @@
 
             <!-- EDITE AQUI: Carta / Mensagem principal de abertura -->
             <p class="font-serif text-xl sm:text-2xl text-rose-950/85 max-w-2xl mx-auto leading-relaxed italic">
-                "Mesmo sendo complicado e difícil este relacionamento, eu amo ele assim como amo você."
+                "Desde que você entrou na minha vida, cada dia ganhou uma cor diferente. Este site ficará no ar contando cada segundo que passamos juntos, porque o meu amor por você não tem fim."
             </p>
         </header>
 
@@ -238,22 +238,26 @@
         </section>
 
         <!-- =================================================================
-             SEÇÃO 3: NOSSA TRILHA SONORA (PLAYER DE MÚSICA PERSONALIZADO)
-             Você pode adicionar quantas músicas quiser na lista do JavaScript!
+             SEÇÃO 3: NOSSA TRILHA SONORA (INTEGRADA COM YOUTUBE)
+             Você só precisa colar o link do YouTube na lista lá embaixo!
              ================================================================= -->
         <section class="reveal">
             <div class="text-center mb-8">
-                <span class="text-rose-500 text-sm font-semibold uppercase tracking-widest">Nossas Músicas</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-rose-950 mt-1">Músicas que me fazem pensar em nós!</h2>
+                <span class="text-rose-500 text-sm font-semibold uppercase tracking-widest">Trilha Sonora</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-rose-950 mt-1">Músicas que me lembram você</h2>
             </div>
 
             <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl border border-rose-200/70 max-w-2xl mx-auto">
                 <!-- Informações da música atual -->
                 <div class="flex flex-col sm:flex-row items-center gap-6">
-                    <!-- Capa do Álbum / Foto -->
-                    <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden shadow-lg shrink-0 group">
-                        <img id="track-cover" src="https://placehold.co/300x300/fb7185/ffffff?text=Nossa+Musica" alt="Capa da música" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-rose-950/20 flex items-center justify-center">
+                    <!-- Capa do Álbum / Thumbnail do YouTube -->
+                    <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden shadow-lg shrink-0 group bg-rose-200">
+                        <img id="track-cover"
+                             src="https://placehold.co/300x300/fb7185/ffffff?text=Nossa+Musica"
+                             onerror="this.src='https://placehold.co/300x300/fb7185/ffffff?text=Nossa+Musica'"
+                             alt="Capa da música"
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-rose-950/25 flex items-center justify-center">
                             <div id="equalizer-badge" class="hidden gap-1 items-end h-5">
                                 <span class="w-1 bg-white rounded-full animate-bounce" style="height: 60%; animation-delay: 0.1s"></span>
                                 <span class="w-1 bg-white rounded-full animate-bounce" style="height: 100%; animation-delay: 0.3s"></span>
@@ -306,8 +310,10 @@
                     </ul>
                 </div>
 
-                <!-- Elemento de áudio oculto -->
-                <audio id="audio-player" preload="metadata"></audio>
+                <!-- Container oculto onde a API do YouTube carrega o player de áudio/vídeo -->
+                <div class="sr-only" aria-hidden="true">
+                    <div id="youtube-player"></div>
+                </div>
             </div>
         </section>
 
@@ -452,43 +458,42 @@
 
 
         /* ===================================================================
-           2. CONFIGURAÇÃO DA PLAYLIST DE MÚSICAS
-           COMO USAR NO GITHUB:
-           1. Crie uma pasta chamada "musicas" no seu repositório do GitHub.
-           2. Suba seus arquivos .mp3 para essa pasta (ex: "musicas/nossa_musica.mp3").
-           3. Coloque o caminho no campo 'arquivo' abaixo.
-           (Deixei links de exemplo livres de direitos autorais para funcionar agora!)
+           2. CONFIGURAÇÃO DA PLAYLIST COM LINKS DO YOUTUBE
+           COMO ADICIONAR SUAS MÚSICAS:
+           - Basta copiar o link do vídeo no YouTube e colar no campo 'youtubeUrl'!
+           - Aceita links normais (youtube.com/watch?v=...), links curtos (youtu.be/...)
+             ou apenas o código de 11 letras do vídeo.
+           - A capa da música é puxada automaticamente do YouTube, mas se quiser
+             usar uma foto de vocês, basta preencher o campo 'capaPersonalizada'.
            =================================================================== */
         const PLAYLIST = [
             {
-                titulo: "Nossa Melodia",
-                artista: "Dedicada a Você",
-                dedicatoria: "A música que toca no meu coração",
-                // Troque pelo caminho do seu MP3 no GitHub, ex: "musicas/musica1.mp3"
-                arquivo: "https://www.youtube.com/watch?v=wKRpQ4uZFhY&list=RDwKRpQ4uZFhY&start_radio=1",
-                // Troque pela capa ou foto de vocês, ex: "fotos/capa1.jpg"
-                capa: "https://cdn-images.dzcdn.net/images/cover/d0b93ca089c0bae28c6d7ed2046c42f3/500x500-000000-80-0-0.jpg"
+                titulo: "A Thousand Years",
+                artista: "Christina Perri",
+                dedicatoria: "Eu te amarei por mil anos",
+                // COLE AQUI O LINK DO YOUTUBE DA SUA MÚSICA:
+                youtubeUrl: "https://www.youtube.com/watch?v=rtOvBOTyX00",
+                // Opcional: deixe vazio "" para usar a capa do YouTube, ou coloque "fotos/capa1.jpg"
+                capaPersonalizada: ""
             },
             {
-                titulo: "Cada Segundo Contigo",
-                artista: "Nosso Amor",
-                dedicatoria: "Para ouvir pensando em nós",
-                // Troque pelo caminho do seu MP3 no GitHub, ex: "musicas/musica2.mp3"
-                arquivo: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
-                capa: "https://placehold.co/300x300/fb7185/ffffff?text=Musica+2"
+                titulo: "Perfect",
+                artista: "Ed Sheeran",
+                dedicatoria: "Você é perfeita para mim",
+                youtubeUrl: "https://www.youtube.com/watch?v=2Vv-BfVoq4g",
+                capaPersonalizada: ""
             },
             {
-                titulo: "Para Sempre Nós",
-                artista: "Eternidade",
-                dedicatoria: "Nossa trilha sonora",
-                // Troque pelo caminho do seu MP3 no GitHub, ex: "musicas/musica3.mp3"
-                arquivo: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
-                capa: "https://placehold.co/300x300/e11d48/ffffff?text=Musica+3"
+                titulo: "All of Me",
+                artista: "John Legend",
+                dedicatoria: "Tudo em mim ama tudo em você",
+                youtubeUrl: "https://www.youtube.com/watch?v=450p7goxZqg",
+                capaPersonalizada: ""
             }
         ];
 
         /* ===================================================================
-           DAQUI PARA BAIXO É O FUNCIONAMENTO AUTOMÁTICO DO SITE.
+           DAQUI PARA BAIXO É O FUNCIONAMENTO AUTOMÁTICO DO SITE E DO YOUTUBE.
            NÃO PRECISA ALTERAR NADA A MENOS QUE QUEIRA PERSONALIZAR MAIS.
            =================================================================== */
 
@@ -505,7 +510,6 @@
             const inicio = new Date(DATA_INICIO_RELACIONAMENTO);
             const agora = new Date();
 
-            // Se a data configurada estiver no futuro, zera o contador
             if (agora < inicio) {
                 return;
             }
@@ -530,7 +534,6 @@
                 dias--;
             }
             if (dias < 0) {
-                // Pega o último dia do mês anterior
                 const ultimoDiaMesAnterior = new Date(agora.getFullYear(), agora.getMonth(), 0).getDate();
                 dias += ultimoDiaMesAnterior;
                 meses--;
@@ -548,14 +551,12 @@
             document.getElementById('seconds').textContent = String(segundos).padStart(2, '0');
         }
 
-        // Atualiza imediatamente e depois a cada 1 segundo para sempre
         atualizarContador();
         setInterval(atualizarContador, 1000);
 
         // -------------------------------------------------------------------
-        // LÓGICA DO PLAYER DE MÚSICA
+        // LÓGICA DO PLAYER DE MÚSICA VIA YOUTUBE IFRAME API
         // -------------------------------------------------------------------
-        const audio = document.getElementById('audio-player');
         const playPauseBtn = document.getElementById('play-pause-btn');
         const playIcon = document.getElementById('play-icon');
         const pauseIcon = document.getElementById('pause-icon');
@@ -568,40 +569,137 @@
         const playlistContainer = document.getElementById('playlist-container');
         const equalizerBadge = document.getElementById('equalizer-badge');
 
+        let ytPlayer = null;
+        let playerPronto = false;
         let musicaAtualIndex = 0;
         let estaTocando = false;
+        let iniciarAoCarregar = false;
 
-        function carregarMusica(index) {
-            const musica = PLAYLIST[index];
-            document.getElementById('track-title').textContent = musica.titulo;
-            document.getElementById('track-artist').textContent = musica.artista;
-            document.getElementById('track-dedication').textContent = musica.dedicatoria;
-            document.getElementById('track-cover').src = musica.capa;
-            audio.src = musica.arquivo;
-            renderizarPlaylist();
+        // Extrai o ID de 11 caracteres de qualquer formato de link do YouTube
+        function extrairYoutubeId(url) {
+            if (!url) return "";
+            const regex = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+            const match = url.match(regex);
+            return match ? match[1] : url.trim();
         }
 
-        function tocarMusica() {
-            audio.play().then(() => {
+        // Carrega o script oficial da API do YouTube
+        const tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        // Função chamada automaticamente pelo YouTube quando a API termina de carregar
+        window.onYouTubeIframeAPIReady = function() {
+            const primeiroVideoId = extrairYoutubeId(PLAYLIST[0].youtubeUrl);
+            ytPlayer = new YT.Player('youtube-player', {
+                height: '200',
+                width: '200',
+                videoId: primeiroVideoId,
+                playerVars: {
+                    'playsinline': 1,
+                    'controls': 0,
+                    'disablekb': 1,
+                    'rel': 0
+                },
+                events: {
+                    'onReady': onPlayerReady,
+                    'onStateChange': onPlayerStateChange,
+                    'onError': onPlayerError
+                }
+            });
+        };
+
+        function onPlayerReady(event) {
+            playerPronto = true;
+            ytPlayer.setVolume(100);
+            if (iniciarAoCarregar) {
+                tocarMusica();
+            }
+        }
+
+        function onPlayerStateChange(event) {
+            if (event.data === YT.PlayerState.PLAYING) {
                 estaTocando = true;
+                atualizarVisualBotaoPlay(true);
+                renderizarPlaylist();
+            } else if (event.data === YT.PlayerState.PAUSED) {
+                estaTocando = false;
+                atualizarVisualBotaoPlay(false);
+                renderizarPlaylist();
+            } else if (event.data === YT.PlayerState.ENDED) {
+                // Passa automaticamente para a próxima música da playlist
+                musicaAtualIndex = (musicaAtualIndex + 1) % PLAYLIST.length;
+                carregarMusica(musicaAtualIndex, true);
+            }
+        }
+
+        function onPlayerError(event) {
+            console.warn("Aviso no vídeo do YouTube (código " + event.data + "). Pulando para o próximo...");
+            // Se algum vídeo bloquear incorporação externa, pula automaticamente para o próximo
+            if (PLAYLIST.length > 1) {
+                musicaAtualIndex = (musicaAtualIndex + 1) % PLAYLIST.length;
+                carregarMusica(musicaAtualIndex, true);
+            }
+        }
+
+        function atualizarVisualBotaoPlay(tocando) {
+            if (tocando) {
                 playIcon.classList.add('hidden');
                 pauseIcon.classList.remove('hidden');
                 equalizerBadge.classList.remove('hidden');
                 equalizerBadge.classList.add('flex');
-                renderizarPlaylist();
-            }).catch(err => {
-                console.warn("Aguardando interação do usuário para tocar áudio:", err);
-            });
+            } else {
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+                equalizerBadge.classList.add('hidden');
+                equalizerBadge.classList.remove('flex');
+            }
+        }
+
+        function carregarMusica(index, autoPlay = false) {
+            const musica = PLAYLIST[index];
+            const videoId = extrairYoutubeId(musica.youtubeUrl);
+
+            document.getElementById('track-title').textContent = musica.titulo;
+            document.getElementById('track-artist').textContent = musica.artista;
+            document.getElementById('track-dedication').textContent = musica.dedicatoria;
+
+            // Usa a foto personalizada se informada, senão usa a thumbnail oficial do YouTube
+            const capaUrl = musica.capaPersonalizada
+                ? musica.capaPersonalizada
+                : `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+            document.getElementById('track-cover').src = capaUrl;
+
+            progressBar.style.width = '0%';
+            currentTimeEl.textContent = '0:00';
+            durationEl.textContent = '0:00';
+
+            if (playerPronto && ytPlayer) {
+                if (autoPlay) {
+                    ytPlayer.loadVideoById(videoId);
+                } else {
+                    ytPlayer.cueVideoById(videoId);
+                }
+            } else if (autoPlay) {
+                iniciarAoCarregar = true;
+            }
+
+            renderizarPlaylist();
+        }
+
+        function tocarMusica() {
+            if (playerPronto && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+                ytPlayer.playVideo();
+            } else {
+                iniciarAoCarregar = true;
+            }
         }
 
         function pausarMusica() {
-            audio.pause();
-            estaTocando = false;
-            playIcon.classList.remove('hidden');
-            pauseIcon.classList.add('hidden');
-            equalizerBadge.classList.add('hidden');
-            equalizerBadge.classList.remove('flex');
-            renderizarPlaylist();
+            if (playerPronto && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+                ytPlayer.pauseVideo();
+            }
         }
 
         playPauseBtn.addEventListener('click', () => {
@@ -614,46 +712,46 @@
 
         prevBtn.addEventListener('click', () => {
             musicaAtualIndex = (musicaAtualIndex - 1 + PLAYLIST.length) % PLAYLIST.length;
-            carregarMusica(musicaAtualIndex);
-            tocarMusica();
+            carregarMusica(musicaAtualIndex, true);
         });
 
         nextBtn.addEventListener('click', () => {
             musicaAtualIndex = (musicaAtualIndex + 1) % PLAYLIST.length;
-            carregarMusica(musicaAtualIndex);
-            tocarMusica();
+            carregarMusica(musicaAtualIndex, true);
         });
 
-        // Avança automaticamente para a próxima música quando acaba
-        audio.addEventListener('ended', () => {
-            musicaAtualIndex = (musicaAtualIndex + 1) % PLAYLIST.length;
-            carregarMusica(musicaAtualIndex);
-            tocarMusica();
-        });
-
-        // Formata segundos para M:SS
         function formatarTempo(segundos) {
-            if (isNaN(segundos)) return "0:00";
+            if (isNaN(segundos) || segundos < 0) return "0:00";
             const min = Math.floor(segundos / 60);
             const seg = Math.floor(segundos % 60);
             return `${min}:${seg < 10 ? '0' : ''}${seg}`;
         }
 
-        audio.addEventListener('timeupdate', () => {
-            if (audio.duration) {
-                const porcentagem = (audio.currentTime / audio.duration) * 100;
-                progressBar.style.width = `${porcentagem}%`;
-                currentTimeEl.textContent = formatarTempo(audio.currentTime);
-                durationEl.textContent = formatarTempo(audio.duration);
+        // Atualiza a barra de progresso do YouTube a cada 500ms
+        setInterval(() => {
+            if (playerPronto && ytPlayer && typeof ytPlayer.getCurrentTime === 'function' && estaTocando) {
+                const atual = ytPlayer.getCurrentTime();
+                const duracao = ytPlayer.getDuration();
+                if (duracao > 0) {
+                    const porcentagem = (atual / duracao) * 100;
+                    progressBar.style.width = `${porcentagem}%`;
+                    currentTimeEl.textContent = formatarTempo(atual);
+                    durationEl.textContent = formatarTempo(duracao);
+                }
             }
-        });
+        }, 500);
 
-        // Clicar na barra para avançar/voltar a música
+        // Permite clicar na barra de progresso para avançar/voltar a música
         progressContainer.addEventListener('click', (e) => {
-            const largura = progressContainer.clientWidth;
-            const cliqueX = e.offsetX;
-            if (audio.duration) {
-                audio.currentTime = (cliqueX / largura) * audio.duration;
+            if (playerPronto && ytPlayer && typeof ytPlayer.getDuration === 'function') {
+                const largura = progressContainer.clientWidth;
+                const cliqueX = e.offsetX;
+                const duracao = ytPlayer.getDuration();
+                if (duracao > 0) {
+                    const novoTempo = (cliqueX / largura) * duracao;
+                    ytPlayer.seekTo(novoTempo, true);
+                    progressBar.style.width = `${(cliqueX / largura) * 100}%`;
+                }
             }
         });
 
@@ -679,15 +777,14 @@
                 `;
                 li.addEventListener('click', () => {
                     musicaAtualIndex = idx;
-                    carregarMusica(musicaAtualIndex);
-                    tocarMusica();
+                    carregarMusica(musicaAtualIndex, true);
                 });
                 playlistContainer.appendChild(li);
             });
         }
 
-        // Carrega a primeira música ao iniciar
-        carregarMusica(0);
+        // Inicializa os dados visuais da primeira música
+        carregarMusica(0, false);
 
         // -------------------------------------------------------------------
         // TELA DE ENTRADA E ANIMAÇÕES DE CORAÇÕES
@@ -697,7 +794,7 @@
         const startBtn = document.getElementById('start-btn');
 
         startBtn.addEventListener('click', () => {
-            // Inicia a música ao abrir o site
+            // Inicia a música do YouTube ao clicar no botão de entrada
             tocarMusica();
 
             // Esconde a tela de boas-vindas suavemente
@@ -725,7 +822,7 @@
             heart.style.left = Math.random() * 100 + 'vw';
             heart.style.fontSize = (Math.random() * 18 + 12) + 'px';
 
-            const duracao = Math.random() * 6 + 6; // entre 6s e 12s
+            const duracao = Math.random() * 6 + 6;
             heart.style.animationDuration = duracao + 's';
 
             heartsContainer.appendChild(heart);
@@ -741,15 +838,12 @@
             }
         }
 
-        // Corações sutis contínuos no fundo
         setInterval(criarCoracao, 1800);
 
-        // Botão final "Enviar uma chuva de amor"
         document.getElementById('love-burst-btn').addEventListener('click', () => {
             criarChuvaDeCoracoes(35);
         });
 
-        // Revela os blocos conforme a pessoa rola a página
         function verificarScroll() {
             const elementos = document.querySelectorAll('.reveal');
             const alturaJanela = window.innerHeight;
