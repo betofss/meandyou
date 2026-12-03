@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- =====================================================================
+         1. TÍTULO DO SITE (Aparece na aba do navegador)
+         ===================================================================== -->
+    <title>Nossa História ❤️ | Para Sempre Nós</title>
+
+    <!-- Carregando Tailwind CSS para estilização moderna e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Carregando fontes românticas e elegantes do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Carregando ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuração personalizada de fontes e cores -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        rose: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                            800: '#9f1239',
+                            900: '#881337',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para animações suaves e corações flutuantes */
+        body {
+            background-color: #fff1f2;
+            color: #4c0519;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        /* Animação dos corações de fundo */
+        .heart-particle {
+            position: fixed;
+            bottom: -10vh;
+            color: rgba(244, 63, 94, 0.25);
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+            animation: rise linear forwards;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.6;
+            }
+            80% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-115vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Animação de revelação ao rolar a página */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Estilo Polaroid para fotos */
+        .polaroid {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+        }
+        .polaroid:hover {
+            transform: scale(1.03) rotate(0deg) !important;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- Container para corações animados flutuantes -->
+    <div id="hearts-container" aria-hidden="true"></div>
+
+    <!-- =====================================================================
+         TELA DE BOAS-VINDAS (OVERLAY INICIAL)
+         Necessário para permitir que o navegador toque a música automaticamente
+         quando a pessoa clicar em "Abrir Nossa História".
+         ===================================================================== -->
+    <div id="welcome-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-rose-100 via-pink-50 to-rose-200 p-6 text-center transition-opacity duration-700">
+        <div class="max-w-md w-full glass-card rounded-3xl p-8 sm:p-10 shadow-2xl border border-rose-200/80 animate-float">
+            <div class="w-16 h-16 bg-rose-500 text-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-rose-500/30">
+                <i data-lucide="heart" class="w-8 h-8 fill-current animate-pulse"></i>
+            </div>
+            <!-- EDITE AQUI: Título da tela inicial -->
+            <h1 class="font-script text-5xl sm:text-6xl text-rose-700 mb-3">Para Você, Meu Amor</h1>
+            <!-- EDITE AQUI: Subtítulo da tela inicial -->
+            <p class="font-serif text-lg sm:text-xl text-rose-900/80 italic mb-8">
+                "Preparei um pedacinho da nossa história para você nunca esquecer o quanto eu te amo."
+            </p>
+            <button id="start-btn" class="w-full py-4 px-6 bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-medium rounded-2xl shadow-lg shadow-rose-500/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 text-lg cursor-pointer">
+                <span>Abrir Nossa História</span>
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </button>
+            <p class="text-xs text-rose-500/80 mt-4 flex items-center justify-center gap-1">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Aumente o som do dispositivo
+            </p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         CONTEÚDO PRINCIPAL DO SITE
+         ===================================================================== -->
+    <main id="main-content" class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-20 space-y-20 sm:space-y-28 opacity-0 transition-opacity duration-1000">
+
+        <!-- =================================================================
+             SEÇÃO 1: CABEÇALHO E DEDICATÓRIA PRINCIPAL
+             ================================================================= -->
+        <header class="text-center space-y-6 pt-4">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-200/60 text-rose-800 text-xs sm:text-sm font-medium tracking-wide uppercase">
+                <i data-lucide="heart" class="w-3.5 h-3.5 fill-rose-600 text-rose-600"></i>
+                <!-- EDITE AQUI: Etiqueta superior -->
+                <span>Nosso Universo Particular</span>
+            </div>
+
+            <!-- EDITE AQUI: Nomes do casal -->
+            <h1 class="font-script text-6xl sm:text-7xl md:text-8xl text-rose-600 drop-shadow-sm leading-tight">
+                Você &amp; Eu
+            </h1>
+
+            <!-- EDITE AQUI: Carta / Mensagem principal de abertura -->
+            <p class="font-serif text-xl sm:text-2xl text-rose-950/85 max-w-2xl mx-auto leading-relaxed italic">
+                "Desde que você entrou na minha vida, cada dia ganhou uma cor diferente. Este site ficará no ar contando cada segundo que passamos juntos, porque o meu amor por você não tem fim."
+            </p>
+        </header>
+
+        <!-- =================================================================
+             SEÇÃO 2: CONTADOR DE TEMPO JUNTOS (EM TEMPO REAL)
+             A data exata é configurada lá embaixo no bloco <script>
+             ================================================================= -->
+        <section class="reveal">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 shadow-xl border border-rose-200/70 text-center relative overflow-hidden">
+                <!-- Detalhe decorativo -->
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-rose-300/20 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-pink-300/20 rounded-full blur-2xl"></div>
+
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-rose-900 mb-2">
+                    Estamos escrevendo nossa história há...
+                </h2>
+                <!-- EDITE AQUI: Texto descritivo da data de início -->
+                <p id="start-date-label" class="text-sm sm:text-base text-rose-600 font-medium mb-8">
+                    Desde o dia em que tudo começou
+                </p>
+
+                <!-- Grade do Cronômetro -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 sm:gap-4">
+                    <!-- Anos -->
+                    <div class="bg-white/90 rounded-2xl p-4 shadow-sm border border-rose-100 flex flex-col items-center justify-center">
+                        <span id="years" class="font-serif text-3xl sm:text-4xl font-bold text-rose-600">0</span>
+                        <span class="text-xs uppercase tracking-wider text-rose-900/60 font-semibold mt-1">Anos</span>
+                    </div>
+                    <!-- Meses -->
+                    <div class="bg-white/90 rounded-2xl p-4 shadow-sm border border-rose-100 flex flex-col items-center justify-center">
+                        <span id="months" class="font-serif text-3xl sm:text-4xl font-bold text-rose-600">0</span>
+                        <span class="text-xs uppercase tracking-wider text-rose-900/60 font-semibold mt-1">Meses</span>
+                    </div>
+                    <!-- Dias -->
+                    <div class="bg-white/90 rounded-2xl p-4 shadow-sm border border-rose-100 flex flex-col items-center justify-center">
+                        <span id="days" class="font-serif text-3xl sm:text-4xl font-bold text-rose-600">0</span>
+                        <span class="text-xs uppercase tracking-wider text-rose-900/60 font-semibold mt-1">Dias</span>
+                    </div>
+                    <!-- Horas -->
+                    <div class="bg-white/90 rounded-2xl p-4 shadow-sm border border-rose-100 flex flex-col items-center justify-center">
+                        <span id="hours" class="font-serif text-3xl sm:text-4xl font-bold text-rose-600">00</span>
+                        <span class="text-xs uppercase tracking-wider text-rose-900/60 font-semibold mt-1">Horas</span>
+                    </div>
+                    <!-- Minutos -->
+                    <div class="bg-white/90 rounded-2xl p-4 shadow-sm border border-rose-100 flex flex-col items-center justify-center">
+                        <span id="minutes" class="font-serif text-3xl sm:text-4xl font-bold text-rose-600">00</span>
+                        <span class="text-xs uppercase tracking-wider text-rose-900/60 font-semibold mt-1">Minutos</span>
+                    </div>
+                    <!-- Segundos -->
+                    <div class="bg-rose-500 rounded-2xl p-4 shadow-md shadow-rose-500/20 flex flex-col items-center justify-center text-white">
+                        <span id="seconds" class="font-serif text-3xl sm:text-4xl font-bold">00</span>
+                        <span class="text-xs uppercase tracking-wider text-rose-100 font-semibold mt-1">Segundos</span>
+                    </div>
+                </div>
+
+                <p class="mt-6 text-xs sm:text-sm text-rose-800/70 italic">
+                    ...e cada segundo ao seu lado vale por uma eternidade.
+                </p>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SEÇÃO 3: NOSSA TRILHA SONORA (PLAYER DE MÚSICA PERSONALIZADO)
+             Você pode adicionar quantas músicas quiser na lista do JavaScript!
+             ================================================================= -->
+        <section class="reveal">
+            <div class="text-center mb-8">
+                <span class="text-rose-500 text-sm font-semibold uppercase tracking-widest">Trilha Sonora</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-rose-950 mt-1">Músicas que me lembram você</h2>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl border border-rose-200/70 max-w-2xl mx-auto">
+                <!-- Informações da música atual -->
+                <div class="flex flex-col sm:flex-row items-center gap-6">
+                    <!-- Capa do Álbum / Foto -->
+                    <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden shadow-lg shrink-0 group">
+                        <img id="track-cover" src="https://placehold.co/300x300/fb7185/ffffff?text=Nossa+Musica" alt="Capa da música" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-rose-950/20 flex items-center justify-center">
+                            <div id="equalizer-badge" class="hidden gap-1 items-end h-5">
+                                <span class="w-1 bg-white rounded-full animate-bounce" style="height: 60%; animation-delay: 0.1s"></span>
+                                <span class="w-1 bg-white rounded-full animate-bounce" style="height: 100%; animation-delay: 0.3s"></span>
+                                <span class="w-1 bg-white rounded-full animate-bounce" style="height: 75%; animation-delay: 0.2s"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detalhes e Controles -->
+                    <div class="flex-1 w-full text-center sm:text-left">
+                        <div class="inline-flex items-center gap-1.5 text-xs font-medium text-rose-600 bg-rose-100 px-2.5 py-0.5 rounded-full mb-2">
+                            <i data-lucide="music" class="w-3 h-3"></i>
+                            <span id="track-dedication">Dedicada a nós</span>
+                        </div>
+                        <h3 id="track-title" class="font-serif text-2xl font-bold text-rose-950 truncate">Carregando música...</h3>
+                        <p id="track-artist" class="text-sm text-rose-700/80 mb-4">Artista</p>
+
+                        <!-- Barra de Progresso -->
+                        <div class="space-y-1.5">
+                            <div id="progress-container" class="w-full h-2 bg-rose-200/80 rounded-full cursor-pointer overflow-hidden">
+                                <div id="progress-bar" class="h-full bg-rose-500 rounded-full w-0 transition-all duration-150"></div>
+                            </div>
+                            <div class="flex justify-between text-xs text-rose-800/60 font-medium">
+                                <span id="current-time">0:00</span>
+                                <span id="duration">0:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botões de Controle -->
+                <div class="flex items-center justify-center gap-6 mt-6 pt-4 border-t border-rose-200/50">
+                    <button id="prev-btn" class="p-3 text-rose-700 hover:text-rose-500 hover:bg-rose-100/60 rounded-full transition-colors cursor-pointer" title="Música Anterior">
+                        <i data-lucide="skip-back" class="w-6 h-6"></i>
+                    </button>
+                    <button id="play-pause-btn" class="w-14 h-14 bg-rose-500 hover:bg-rose-600 text-white rounded-full flex items-center justify-center shadow-lg shadow-rose-500/30 transition-transform active:scale-95 cursor-pointer" title="Tocar / Pausar">
+                        <i id="play-icon" data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
+                        <i id="pause-icon" data-lucide="pause" class="w-6 h-6 fill-current hidden"></i>
+                    </button>
+                    <button id="next-btn" class="p-3 text-rose-700 hover:text-rose-500 hover:bg-rose-100/60 rounded-full transition-colors cursor-pointer" title="Próxima Música">
+                        <i data-lucide="skip-forward" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <!-- Lista de Músicas (Playlist) -->
+                <div class="mt-6 pt-4 border-t border-rose-200/50">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-rose-800/60 mb-3">Nossa Playlist</p>
+                    <ul id="playlist-container" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                        <!-- As músicas serão inseridas aqui automaticamente pelo JavaScript -->
+                    </ul>
+                </div>
+
+                <!-- Elemento de áudio oculto -->
+                <audio id="audio-player" preload="metadata"></audio>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SEÇÃO 4: GALERIA DE MOMENTOS (FOTOS ESTILO POLAROID)
+             DICA PARA GITHUB: Crie uma pasta chamada "fotos" no seu repositório
+             e coloque suas imagens lá (ex: "fotos/foto1.jpg").
+             ================================================================= -->
+        <section class="reveal">
+            <div class="text-center mb-10">
+                <span class="text-rose-500 text-sm font-semibold uppercase tracking-widest">Nossas Memórias</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-rose-950 mt-1">Momentos Inesquecíveis</h2>
+                <p class="text-rose-800/75 text-sm sm:text-base mt-2 max-w-lg mx-auto">
+                    Cada foto guarda um sorriso, um abraço e a certeza de que eu escolhi a pessoa certa.
+                </p>
+            </div>
+
+            <!-- Grade de Fotos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+
+                <!-- FOTO 1 (EDITE AQUI: Troque o 'src' pelo caminho da sua foto, ex: src="fotos/foto1.jpg") -->
+                <div class="polaroid bg-white p-4 pb-6 rounded-2xl shadow-lg border border-rose-100 -rotate-1">
+                    <div class="aspect-[4/5] w-full rounded-xl overflow-hidden bg-rose-100 mb-4">
+                        <img src="https://placehold.co/600x750/ffe4e6/be123c?text=Nossa+Primeira+Foto"
+                             onerror="this.src='https://placehold.co/600x750/ffe4e6/be123c?text=Foto+1'"
+                             alt="Nosso primeiro encontro"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-script text-2xl text-rose-700 text-center">Onde tudo começou</p>
+                    <p class="text-xs text-center text-rose-900/60 mt-1">O dia em que meu coração soube que era você.</p>
+                </div>
+
+                <!-- FOTO 2 (EDITE AQUI) -->
+                <div class="polaroid bg-white p-4 pb-6 rounded-2xl shadow-lg border border-rose-100 rotate-1">
+                    <div class="aspect-[4/5] w-full rounded-xl overflow-hidden bg-rose-100 mb-4">
+                        <img src="https://placehold.co/600x750/fecdd3/9f1239?text=Nosso+Sorriso"
+                             onerror="this.src='https://placehold.co/600x750/fecdd3/9f1239?text=Foto+2'"
+                             alt="Viagem especial"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-script text-2xl text-rose-700 text-center">Meu lugar favorito</p>
+                    <p class="text-xs text-center text-rose-900/60 mt-1">Não importa onde seja, se eu estiver com você.</p>
+                </div>
+
+                <!-- FOTO 3 (EDITE AQUI) -->
+                <div class="polaroid bg-white p-4 pb-6 rounded-2xl shadow-lg border border-rose-100 -rotate-1 sm:col-span-2 lg:col-span-1">
+                    <div class="aspect-[4/5] w-full rounded-xl overflow-hidden bg-rose-100 mb-4">
+                        <img src="https://placehold.co/600x750/fda4af/881337?text=Para+Sempre+Nos"
+                             onerror="this.src='https://placehold.co/600x750/fda4af/881337?text=Foto+3'"
+                             alt="Momento especial"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <p class="font-script text-2xl text-rose-700 text-center">Para toda a vida</p>
+                    <p class="text-xs text-center text-rose-900/60 mt-1">Mal posso esperar por todos os capítulos que ainda vamos viver.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SEÇÃO 5: LINHA DO TEMPO / SEQUÊNCIA DE MOTIVOS E HISTÓRIA
+             ================================================================= -->
+        <section class="reveal">
+            <div class="text-center mb-10">
+                <span class="text-rose-500 text-sm font-semibold uppercase tracking-widest">Nossa Jornada</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-rose-950 mt-1">Pequenos Capítulos de Nós</h2>
+            </div>
+
+            <div class="relative border-l-2 border-rose-300 ml-4 sm:ml-8 space-y-10 pl-6 sm:pl-10">
+                <!-- Capítulo 1 (EDITE AQUI) -->
+                <div class="relative glass-card p-6 rounded-2xl shadow-md border border-rose-100">
+                    <div class="absolute -left-[33px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-rose-500 ring-4 ring-rose-100"></div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-rose-500">Capítulo 01</span>
+                    <h3 class="font-serif text-2xl font-bold text-rose-950 mt-1">O Primeiro Olhar</h3>
+                    <p class="text-rose-900/80 text-sm sm:text-base mt-2 leading-relaxed">
+                        Lembro perfeitamente da sensação de te ver pela primeira vez e sentir aquela paz imediata, como se eu já te conhecesse de outras vidas.
+                    </p>
+                </div>
+
+                <!-- Capítulo 2 (EDITE AQUI) -->
+                <div class="relative glass-card p-6 rounded-2xl shadow-md border border-rose-100">
+                    <div class="absolute -left-[33px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-rose-500 ring-4 ring-rose-100"></div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-rose-500">Capítulo 02</span>
+                    <h3 class="font-serif text-2xl font-bold text-rose-950 mt-1">A Certeza do Amor</h3>
+                    <p class="text-rose-900/80 text-sm sm:text-base mt-2 leading-relaxed">
+                        Foi nas conversas até tarde, nas risadas bobas e no apoio nos dias difíceis que eu percebi: eu quero você em todos os meus amanhãs.
+                    </p>
+                </div>
+
+                <!-- Capítulo 3 (EDITE AQUI) -->
+                <div class="relative glass-card p-6 rounded-2xl shadow-md border border-rose-100">
+                    <div class="absolute -left-[33px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-rose-500 ring-4 ring-rose-100"></div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-rose-500">Capítulo 03 • Infinito</span>
+                    <h3 class="font-serif text-2xl font-bold text-rose-950 mt-1">O Nosso Futuro</h3>
+                    <p class="text-rose-900/80 text-sm sm:text-base mt-2 leading-relaxed">
+                        Enquanto este relógio continuar rodando, estarei aqui segurando a sua mão, celebrando cada conquista e te amando mais a cada dia.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SEÇÃO 6: CARTA FINAL E BOTÃO DE SURPRESA INTERATIVA
+             ================================================================= -->
+        <section class="reveal text-center">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 shadow-xl border border-rose-200/80 bg-gradient-to-b from-white/90 to-rose-100/70">
+                <i data-lucide="heart-handshake" class="w-12 h-12 text-rose-500 mx-auto mb-4"></i>
+                <!-- EDITE AQUI: Assinatura final -->
+                <h2 class="font-script text-4xl sm:text-5xl text-rose-700 mb-4">Eu te amo infinitamente!</h2>
+                <p class="font-serif text-lg sm:text-xl text-rose-900/85 max-w-xl mx-auto mb-8">
+                    Obrigado por ser meu porto seguro, minha melhor companhia e o amor da minha vida.
+                </p>
+
+                <button id="love-burst-btn" class="inline-flex items-center gap-2 px-6 py-3.5 bg-rose-600 hover:bg-rose-700 text-white font-medium rounded-full shadow-lg shadow-rose-600/30 transition-all transform hover:scale-105 active:scale-95 cursor-pointer">
+                    <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
+                    <span>Enviar uma chuva de amor</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Rodapé discreto -->
+        <footer class="text-center text-xs text-rose-800/50 pb-8">
+            <p>Feito com todo o meu amor • No ar para sempre</p>
+        </footer>
+
+    </main>
+
+    <!-- =====================================================================
+         JAVASCRIPT: CONFIGURAÇÕES EDITÁVEIS E LÓGICA DO SITE
+         ===================================================================== -->
+    <script>
+        /* ===================================================================
+           1. CONFIGURAÇÃO DA DATA DE INÍCIO (CONTADOR)
+           Altere a data abaixo para o dia em que vocês começaram ou o dia
+           em que você criou este site!
+           Formato: "AAAA-MM-DDTHH:MM:SS" (Ano-Mês-DiaTHora:Minuto:Segundo)
+           =================================================================== */
+        const DATA_INICIO_RELACIONAMENTO = "2024-06-12T00:00:00";
+
+        // Texto que aparece logo abaixo do título do contador (EDITE AQUI):
+        const TEXTO_DATA_INICIO = "Desde 12 de Junho de 2024";
+
+
+        /* ===================================================================
+           2. CONFIGURAÇÃO DA PLAYLIST DE MÚSICAS
+           COMO USAR NO GITHUB:
+           1. Crie uma pasta chamada "musicas" no seu repositório do GitHub.
+           2. Suba seus arquivos .mp3 para essa pasta (ex: "musicas/nossa_musica.mp3").
+           3. Coloque o caminho no campo 'arquivo' abaixo.
+           (Deixei links de exemplo livres de direitos autorais para funcionar agora!)
+           =================================================================== */
+        const PLAYLIST = [
+            {
+                titulo: "Nossa Melodia",
+                artista: "Dedicada a Você",
+                dedicatoria: "A música que toca no meu coração",
+                // Troque pelo caminho do seu MP3 no GitHub, ex: "musicas/musica1.mp3"
+                arquivo: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+                // Troque pela capa ou foto de vocês, ex: "fotos/capa1.jpg"
+                capa: "https://placehold.co/300x300/f43f5e/ffffff?text=Musica+1"
+            },
+            {
+                titulo: "Cada Segundo Contigo",
+                artista: "Nosso Amor",
+                dedicatoria: "Para ouvir pensando em nós",
+                // Troque pelo caminho do seu MP3 no GitHub, ex: "musicas/musica2.mp3"
+                arquivo: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+                capa: "https://placehold.co/300x300/fb7185/ffffff?text=Musica+2"
+            },
+            {
+                titulo: "Para Sempre Nós",
+                artista: "Eternidade",
+                dedicatoria: "Nossa trilha sonora",
+                // Troque pelo caminho do seu MP3 no GitHub, ex: "musicas/musica3.mp3"
+                arquivo: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+                capa: "https://placehold.co/300x300/e11d48/ffffff?text=Musica+3"
+            }
+        ];
+
+        /* ===================================================================
+           DAQUI PARA BAIXO É O FUNCIONAMENTO AUTOMÁTICO DO SITE.
+           NÃO PRECISA ALTERAR NADA A MENOS QUE QUEIRA PERSONALIZAR MAIS.
+           =================================================================== */
+
+        // Inicializa os ícones Lucide
+        lucide.createIcons();
+
+        // Atualiza o rótulo da data
+        document.getElementById('start-date-label').textContent = TEXTO_DATA_INICIO;
+
+        // -------------------------------------------------------------------
+        // LÓGICA DO CRONÔMETRO CONTÍNUO
+        // -------------------------------------------------------------------
+        function atualizarContador() {
+            const inicio = new Date(DATA_INICIO_RELACIONAMENTO);
+            const agora = new Date();
+
+            // Se a data configurada estiver no futuro, zera o contador
+            if (agora < inicio) {
+                return;
+            }
+
+            let anos = agora.getFullYear() - inicio.getFullYear();
+            let meses = agora.getMonth() - inicio.getMonth();
+            let dias = agora.getDate() - inicio.getDate();
+            let horas = agora.getHours() - inicio.getHours();
+            let minutos = agora.getMinutes() - inicio.getMinutes();
+            let segundos = agora.getSeconds() - inicio.getSeconds();
+
+            if (segundos < 0) {
+                segundos += 60;
+                minutos--;
+            }
+            if (minutos < 0) {
+                minutos += 60;
+                horas--;
+            }
+            if (horas < 0) {
+                horas += 24;
+                dias--;
+            }
+            if (dias < 0) {
+                // Pega o último dia do mês anterior
+                const ultimoDiaMesAnterior = new Date(agora.getFullYear(), agora.getMonth(), 0).getDate();
+                dias += ultimoDiaMesAnterior;
+                meses--;
+            }
+            if (meses < 0) {
+                meses += 12;
+                anos--;
+            }
+
+            document.getElementById('years').textContent = anos;
+            document.getElementById('months').textContent = meses;
+            document.getElementById('days').textContent = dias;
+            document.getElementById('hours').textContent = String(horas).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutos).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(segundos).padStart(2, '0');
+        }
+
+        // Atualiza imediatamente e depois a cada 1 segundo para sempre
+        atualizarContador();
+        setInterval(atualizarContador, 1000);
+
+        // -------------------------------------------------------------------
+        // LÓGICA DO PLAYER DE MÚSICA
+        // -------------------------------------------------------------------
+        const audio = document.getElementById('audio-player');
+        const playPauseBtn = document.getElementById('play-pause-btn');
+        const playIcon = document.getElementById('play-icon');
+        const pauseIcon = document.getElementById('pause-icon');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const progressContainer = document.getElementById('progress-container');
+        const currentTimeEl = document.getElementById('current-time');
+        const durationEl = document.getElementById('duration');
+        const playlistContainer = document.getElementById('playlist-container');
+        const equalizerBadge = document.getElementById('equalizer-badge');
+
+        let musicaAtualIndex = 0;
+        let estaTocando = false;
+
+        function carregarMusica(index) {
+            const musica = PLAYLIST[index];
+            document.getElementById('track-title').textContent = musica.titulo;
+            document.getElementById('track-artist').textContent = musica.artista;
+            document.getElementById('track-dedication').textContent = musica.dedicatoria;
+            document.getElementById('track-cover').src = musica.capa;
+            audio.src = musica.arquivo;
+            renderizarPlaylist();
+        }
+
+        function tocarMusica() {
+            audio.play().then(() => {
+                estaTocando = true;
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+                equalizerBadge.classList.remove('hidden');
+                equalizerBadge.classList.add('flex');
+                renderizarPlaylist();
+            }).catch(err => {
+                console.warn("Aguardando interação do usuário para tocar áudio:", err);
+            });
+        }
+
+        function pausarMusica() {
+            audio.pause();
+            estaTocando = false;
+            playIcon.classList.remove('hidden');
+            pauseIcon.classList.add('hidden');
+            equalizerBadge.classList.add('hidden');
+            equalizerBadge.classList.remove('flex');
+            renderizarPlaylist();
+        }
+
+        playPauseBtn.addEventListener('click', () => {
+            if (estaTocando) {
+                pausarMusica();
+            } else {
+                tocarMusica();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            musicaAtualIndex = (musicaAtualIndex - 1 + PLAYLIST.length) % PLAYLIST.length;
+            carregarMusica(musicaAtualIndex);
+            tocarMusica();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            musicaAtualIndex = (musicaAtualIndex + 1) % PLAYLIST.length;
+            carregarMusica(musicaAtualIndex);
+            tocarMusica();
+        });
+
+        // Avança automaticamente para a próxima música quando acaba
+        audio.addEventListener('ended', () => {
+            musicaAtualIndex = (musicaAtualIndex + 1) % PLAYLIST.length;
+            carregarMusica(musicaAtualIndex);
+            tocarMusica();
+        });
+
+        // Formata segundos para M:SS
+        function formatarTempo(segundos) {
+            if (isNaN(segundos)) return "0:00";
+            const min = Math.floor(segundos / 60);
+            const seg = Math.floor(segundos % 60);
+            return `${min}:${seg < 10 ? '0' : ''}${seg}`;
+        }
+
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                const porcentagem = (audio.currentTime / audio.duration) * 100;
+                progressBar.style.width = `${porcentagem}%`;
+                currentTimeEl.textContent = formatarTempo(audio.currentTime);
+                durationEl.textContent = formatarTempo(audio.duration);
+            }
+        });
+
+        // Clicar na barra para avançar/voltar a música
+        progressContainer.addEventListener('click', (e) => {
+            const largura = progressContainer.clientWidth;
+            const cliqueX = e.offsetX;
+            if (audio.duration) {
+                audio.currentTime = (cliqueX / largura) * audio.duration;
+            }
+        });
+
+        function renderizarPlaylist() {
+            playlistContainer.innerHTML = '';
+            PLAYLIST.forEach((musica, idx) => {
+                const ativa = idx === musicaAtualIndex;
+                const li = document.createElement('li');
+                li.className = `flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-colors ${
+                    ativa ? 'bg-rose-500/15 text-rose-900 font-semibold' : 'hover:bg-rose-100/70 text-rose-800/80'
+                }`;
+                li.innerHTML = `
+                    <div class="flex items-center gap-3 overflow-hidden">
+                        <span class="text-xs w-5 text-center font-bold ${ativa ? 'text-rose-600' : 'text-rose-400'}">
+                            ${ativa && estaTocando ? '♫' : idx + 1}
+                        </span>
+                        <div class="truncate">
+                            <p class="text-sm truncate">${musica.titulo}</p>
+                            <p class="text-xs opacity-70 truncate">${musica.artista}</p>
+                        </div>
+                    </div>
+                    <span class="text-xs text-rose-500 shrink-0 ml-2">${ativa ? 'Tocando' : 'Ouvir'}</span>
+                `;
+                li.addEventListener('click', () => {
+                    musicaAtualIndex = idx;
+                    carregarMusica(musicaAtualIndex);
+                    tocarMusica();
+                });
+                playlistContainer.appendChild(li);
+            });
+        }
+
+        // Carrega a primeira música ao iniciar
+        carregarMusica(0);
+
+        // -------------------------------------------------------------------
+        // TELA DE ENTRADA E ANIMAÇÕES DE CORAÇÕES
+        // -------------------------------------------------------------------
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const mainContent = document.getElementById('main-content');
+        const startBtn = document.getElementById('start-btn');
+
+        startBtn.addEventListener('click', () => {
+            // Inicia a música ao abrir o site
+            tocarMusica();
+
+            // Esconde a tela de boas-vindas suavemente
+            welcomeScreen.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+            }, 700);
+
+            // Mostra o conteúdo principal
+            mainContent.classList.remove('opacity-0');
+
+            // Dispara uma chuva inicial de corações
+            criarChuvaDeCoracoes(25);
+            verificarScroll();
+        });
+
+        // Cria corações flutuando na tela
+        const heartsContainer = document.getElementById('hearts-container');
+        const simbolosCoracao = ['❤️', '💖', '💕', '💗', '💓'];
+
+        function criarCoracao() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.textContent = simbolosCoracao[Math.floor(Math.random() * simbolosCoracao.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 18 + 12) + 'px';
+
+            const duracao = Math.random() * 6 + 6; // entre 6s e 12s
+            heart.style.animationDuration = duracao + 's';
+
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duracao * 1000);
+        }
+
+        function criarChuvaDeCoracoes(quantidade) {
+            for (let i = 0; i < quantidade; i++) {
+                setTimeout(criarCoracao, i * 120);
+            }
+        }
+
+        // Corações sutis contínuos no fundo
+        setInterval(criarCoracao, 1800);
+
+        // Botão final "Enviar uma chuva de amor"
+        document.getElementById('love-burst-btn').addEventListener('click', () => {
+            criarChuvaDeCoracoes(35);
+        });
+
+        // Revela os blocos conforme a pessoa rola a página
+        function verificarScroll() {
+            const elementos = document.querySelectorAll('.reveal');
+            const alturaJanela = window.innerHeight;
+            elementos.forEach(el => {
+                const topo = el.getBoundingClientRect().top;
+                if (topo < alturaJanela - 60) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', verificarScroll);
+    </script>
+</body>
+</html>
